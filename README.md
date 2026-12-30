@@ -2,6 +2,8 @@
 
 Specifications for AI agents use the same word for different things, and different words for the same thing. This page quotes how each one defines its terms, shows where they collide, and proposes a definition for each word so that people have something concrete to disagree with.
 
+**This is an interoperability problem across the whole ecosystem, not a flaw in any one document.** The documents come from the IETF, the OpenID Foundation and open source projects, so no single group sees all of them or can fix this alone. The people left to sort it out are implementers and developers, and now also the coding agents that read these specifications and write the code.
+
 **This is for discussion. (Please comment in [Issues](../../issues).) It is not a standard, and no working group has adopted it.** No document is asked to change. If you wrote one of the documents below, please check that it is described correctly.
 
 *30 December 2026. First version, not yet checked by the authors of the documents quoted.*
@@ -13,7 +15,7 @@ A service receives a message: **"the grant was revoked."** What should it stop?
 - In [Grant Management for OAuth 2.0][gm], a grant is a lasting record of permission. Everything done under it should stop.
 - In [Workload Authorization Grant][wag], a grant is a short-lived token. Only that token is affected.
 
-A service that guesses wrong either stops legitimate work or lets unauthorized work continue. "Mandate", "delegation" and "mission" have the same problem. Each document is mostly clear when read alone. The trouble starts when someone implements two of them together.
+A service that guesses wrong either stops legitimate work or lets unauthorized work continue. "Mandate", "delegation" and "mission" have the same problem. Each document is mostly clear when read alone. The trouble starts when someone implements two of them together. A developer may notice the conflict and ask. A coding agent may simply pick one meaning and carry on, and the mistake ends up in working code.
 
 ## Same thing, different names
 
