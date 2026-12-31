@@ -29,7 +29,7 @@ Most of these documents separate the **lasting permission** an agent has been gi
 | [Delegation revocation][nan] | delegation **grant** | token |
 | [Agent mandate (WIMSE)][hul] | **mandate** | **mandate** assertion |
 | [Mandate Lifecycle Events][mle] | **mandate** | credential |
-| [AMEP][amep] | **mandate** at the start, **delegation** when passed on | *not compared yet* |
+| [AMEP][amep] | **mandate** at the start, **delegation** when passed on | *none presented*; each call is a signed **invocation** that names its grant (5.8, `authority_ref`, and optionally `authority_digest`). Tokens such as OAuth or AP2 mandates come in through adapters |
 | [AP2][ap2] | open **mandate** | closed **mandate** |
 
 ## Word by word
@@ -60,7 +60,7 @@ Text in quotation marks is exact. Everything else is our description.
 | [OAuth Actor Profile][act] -00, 2 | "A principal's authorization of another party" *(opening words)* | Permission to use part of the principal's rights. We did not find this definition in the editor's copy of 22 December |
 | [Cross-org delegation][ree], 2 | "The act of conferring a subset of one entity's authority upon another entity." | An act, not a record |
 | [Delegated grant chains][jej], 1.1 | *No short quote* | The issuer's record that one organization gave limited authority to another organization's agent |
-| [AMEP][amep], 5.5 | *No short quote* | A signed record passing on authority that began as a mandate |
+| [AMEP][amep], 5.5 | "Passes authority from a parent (mandate or delegation) to a delegate." | A signed record passing on authority that began as a mandate |
 
 **The collision:** delegation is an act in some documents and a record in others. Only a record can be looked up or revoked.
 
@@ -116,6 +116,7 @@ Even with the same words, documents disagree on identifiers. When a permission i
 
 - [Mandate Lifecycle Events][mle] gives it a **new** identifier.
 - [Delegated grant chains][jej] and [Grant Management][gm] keep the **same** identifier.
+- [AMEP][amep], like Mandate Lifecycle Events, gives it a **new** identifier: a narrower hand-on is a new delegation with its own id, pointing to its parent by id and, in 0.3 packets, by digest (`parent_digest`, 5.5). The hash pins the version of the terms.
 
 A service that remembers permission 123 can lose track, or keep honoring the wider version.
 
